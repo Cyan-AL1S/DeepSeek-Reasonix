@@ -1,20 +1,17 @@
 module reasonix/desktop
 
-go 1.26.0
-
-toolchain go1.26.11
-
-// The desktop tools are a nested module so their CGO build never touches the
-// CLI's CGO_ENABLED=0 single-static-binary guarantee. The replace lets them
-// import the same reasonix/internal/* kernel (the import path stays under
-// reasonix/, so the internal rule still permits it); the parent module's
-// go build/test ./... skips this directory.
-require reasonix v0.0.0
+go 1.27.0
 
 require (
 	aead.dev/minisign v0.3.0
 	golang.org/x/mod v0.42.0
 	golang.org/x/sys v0.49.0
+	// The desktop tools are a nested module so their CGO build never touches the
+	// CLI's CGO_ENABLED=0 single-static-binary guarantee. The replace lets them
+	// import the same reasonix/internal/* kernel (the import path stays under
+	// reasonix/, so the internal rule still permits it); the parent module's
+	// go build/test ./... skips this directory.
+	reasonix v0.0.0
 )
 
 require (
