@@ -77,3 +77,26 @@
 **回滚点**：`HEAD cd20bb5`；本批改动集中在 `internal/contract/pricing/` 与三份文档、一个示例配置。
 
 **规范检查（未通过）**：本机无 `make`，改用 `go run ./tools/repolint -changed`。它报 `doc-owner` 与 `doc-prose` 预算超限（WORKLOG.md 与新增的三份 docs 各 1–2 项），因为新文档尚未登记预算。按 `REASONIX.md`，为过而 `-update -allow-widen` 不允许单方面做，需维护者在 PR 中给出理由；本次如实记录为未通过。
+
+## 2026-12-08 19:00 · 技能移植、Bump 与推送
+
+**目标**：上游渠道停运后，把 fork 变成可独立维护的仓库。
+
+**改动文件**
+- `skills/superpowers/**`（新增）：`obra/superpowers` 的 15 个技能，MIT，保留原 `LICENSE`。
+- `skills/stitch/**`（新增）：`google-labs-code/stitch-skills` 的 16 个技能（`stitch-build` / `stitch-design` / `stitch-utilities`），Apache-2.0，保留原 `LICENSE`。
+- `skills/README.md`（新增）：来源、许可证、安装命令；说明该目录不会被自动加载。
+- `go.mod`：`go 1.27.0` / `toolchain go1.27.4`（`go mod tidy` 无其他差异）。
+- `README.md`、`README.zh-CN.md`：移除已停运的官网、下载页、npm 徽章与上游营销徽章；发布与安装指向本仓库 Releases 或源码构建。
+- `release-notes/studio/2.62.0.md`（新增）：本 fork 首批改动的中英发布说明。
+
+**验证**
+- `go build ./cmd/reasonix` 通过（Go 1.27.4）。
+- `git push origin studio` 成功：`cd20bb5..7450181`，远程 HEAD `7450181`。
+
+**提交**
+- `4b23e67 feat(pricing): MiMo Token Plan credits and retired rate rows`
+- `92f960f feat(skills): vendor Superpowers and Stitch skill packs`
+- `7450181 chore: bump Go to 1.27.4 and point release links at this fork`
+
+**回滚点**：远程在 `cd20bb5` 之前的三个提交可逐个 revert；`skills/` 为纯新增，删除即回退。
