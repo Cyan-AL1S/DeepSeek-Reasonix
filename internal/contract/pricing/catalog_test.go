@@ -58,6 +58,10 @@ func TestCatalogPricesHaveBeenCheckedRecently(t *testing.T) {
 	cutoff := time.Now().UTC().Add(-pricesGoStaleAfter)
 	for _, e := range OfficialCatalog() {
 		where := e.Provider + "/" + e.Model + " " + e.Currency + " (" + e.DocURL + ")"
+		if e.Retired {
+			// No page left to re-read; keeps the row without claiming a check.
+			continue
+		}
 		if e.CheckedOn == "" {
 			undated = append(undated, where)
 			continue

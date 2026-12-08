@@ -22,7 +22,11 @@ type CatalogEntry struct {
 	DocURL        string
 	BillingMode   string // payg | subscription_equivalent
 	Notes         string
-	Fingerprint   string // filled by Register
+	// Retired is a row kept for installs that still name it after the vendor
+	// stopped listing the model. There is no page left to re-read, so the
+	// freshness check must not demand a new CheckedOn for it.
+	Retired     bool
+	Fingerprint string // filled by Register
 	// Peak is what the same tokens cost inside Window. Nil when the vendor
 	// bills one rate around the clock, and then the fields above are the rate.
 	Peak   *RateCard
@@ -67,6 +71,10 @@ var chineseStatutoryHolidays = []string{
 
 // checkedOn is when the tables below were last read off the vendors' pages.
 const checkedOn = "2026-08-22"
+
+// longcatCheckedOn is when LongCat-2.0 was last read; the page still lists it
+// at the launch discount these rows carry.
+const longcatCheckedOn = "2026-12-08"
 
 // deepseekCheckedOn is when the DeepSeek rows were last read off that vendor's
 // page. Separate from checkedOn, because confirming one vendor's prices says

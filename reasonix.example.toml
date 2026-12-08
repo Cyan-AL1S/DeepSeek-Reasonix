@@ -121,7 +121,7 @@ context_window = 1000000
 # billing_currency = "USD"   # frozen list-price currency: CNY|USD
 # billing_mode = "payg"      # payg | subscription_equivalent (e.g. MiMo Token Plan)
 # Set prices explicitly only when you want to pin custom rates (always protected).
-# prices = { "deepseek-flash" = { cache_hit = 0.02, input = 1, output = 2, currency = "¥" }, "deepseek-v4-pro" = { cache_hit = 0.025, input = 3, output = 6, currency = "¥" } }   # per 1M tokens
+# prices = { "deepseek-flash" = { cache_hit = 0.02, input = 1, output = 4, currency = "¥" }, "deepseek-v4-pro" = { cache_hit = 0.15, input = 4.5, output = 13.5, currency = "¥" } }   # per 1M tokens, off-peak; peak is 2x
 # DeepSeek thinking is always on; effort: high | max. Omit for auto (provider default).
 effort      = "high"
 

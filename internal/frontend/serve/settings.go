@@ -235,6 +235,18 @@ func (s *Server) status(w http.ResponseWriter, r *http.Request) {
 	}
 	if u := s.ctl().LastUsage(); u != nil {
 		sess["lastUsage"] = u
+		if face, ok := s.ctl().ModelFace(); ok {
+			if _, model, ok := strings.Cut(face.Ref, "/"); ok {
+				if credits, ok := pricing.MiMoPlanCredits(model, pricing.UsageTokens{
+					PromptTokens:     u.PromptTokens,
+					CompletionTokens: u.CompletionTokens,
+					CacheHitTokens:   u.CacheHitTokens,
+					CacheMissTokens:  u.CacheMissTokens,
+				}, time.Now()); ok {
+					sess["lastUsageCredits"] = credits
+				}
+			}
+		}
 	}
 	if face, ok := s.ctl().ModelFace(); ok {
 		sess["effort"] = face.Effort
